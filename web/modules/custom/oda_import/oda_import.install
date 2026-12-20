@@ -1,0 +1,122 @@
+<?php
+
+/**
+ * @file
+ * Tables of the import module that are not entities, and their updates.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ *
+ * The record of what became of each request of an import run. It is a plain
+ * table and not an entity on purpose: nothing lists it, edits it or renders it,
+ * and what it must do instead is accept one row per request and refuse a
+ * second, in one statement, from several processes at once. A unique key does
+ * that; an entity save does not.
+ *
+ * There is no row for a request that is waiting to be tried again: a retry is
+ * not an outcome. The row appears when the request reaches an end, and the
+ * unique key is what makes a queue item that comes back after a crash harmless.
+ */
+function oda_import_schema(): array {
+  $schema = [];
+  $schema['oda_import_run_request'] = [
+    'description' => 'What became of each request of an import run. One row per request, written once.',
+    'fields' => [
+      'id' => [
+        'description' => 'Primary key.',
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'run_id' => [
+        'description' => 'The import run this request belongs to.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'request_index' => [
+        'description' => "Which request of the run's plan this is, counted from 0.",
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'status' => [
+        'description' => 'imported, partial, empty or failed.',
+        'type' => 'varchar_ascii',
+        'length' => 32,
+        'not null' => TRUE,
+      ],
+      'attempts' => [
+        'description' => 'Which attempt of the request reached this end, counted from 1.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 1,
+      ],
+      'finished' => [
+        'description' => 'When the request reached this end, as a Unix timestamp.',
+        'type' => 'int',
+        'not null' => TRUE,
+      ],
+      'rows_written' => [
+        'description' => 'How many observations the request wrote.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+      'rows_unresolved' => [
+        'description' => 'How many of its rows had no area or indicator entity and were left out.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+      'last_error' => [
+        'description' => 'Why the request failed, when it did.',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+      ],
+    ],
+    'primary key' => ['id'],
+    'unique keys' => [
+      // The whole point of this table: a request is recorded once. A second
+      // record for the same request of the same run is refused here, by the
+      // database, and not by a check that two processes could both pass.
+      'oda_import_run_request__once' => ['run_id', 'request_index'],
+    ],
+    'indexes' => [
+      // "What became of this run's requests", which is how a run's status is
+      // worked out. The unique key above already leads with run_id, so this
+      // index is for reading a run's failures without touching every row.
+      'oda_import_run_request__run_status' => ['run_id', 'status'],
+    ],
+  ];
+
+  return $schema;
+}
+
+/**
+ * Adds the import run entity and the record of each request of a run.
+ *
+ * Only a site that installed this module before import runs existed needs this.
+ * A site that installs it now gets both from the module's own definitions.
+ */
+function oda_import_update_10001(): string {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  if ($manager->getEntityType('oda_import_run') === NULL) {
+    $manager->installEntityType(\Drupal::entityTypeManager()->getDefinition('oda_import_run'));
+  }
+
+  $schema = \Drupal::database()->schema();
+  if (!$schema->tableExists('oda_import_run_request')) {
+    $tables = oda_import_schema();
+    $schema->createTable('oda_import_run_request', $tables['oda_import_run_request']);
+  }
+
+  return 'Import runs are now recorded, with one row for each request of a run.';
+}

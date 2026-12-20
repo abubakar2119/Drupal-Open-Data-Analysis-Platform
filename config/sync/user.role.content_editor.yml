@@ -1,0 +1,37 @@
+uuid: 28786bf3-e899-45a6-a1a9-f2fd533b40d4
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.technical_article
+  module:
+    - contextual
+    - file
+    - navigation
+    - node
+    - path
+    - system
+_core:
+  default_config_hash: uxipD1lJlegfp7danqbu2GDmZ7JNY5-HlXc3RfIdd2I
+id: content_editor
+label: 'Content editor'
+weight: 2
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access content overview'
+  - 'access contextual links'
+  - 'access files overview'
+  - 'access navigation'
+  - 'administer url aliases'
+  - 'create technical_article content'
+  - 'create url aliases'
+  - 'delete own files'
+  - 'delete own technical_article content'
+  - 'edit any technical_article content'
+  - 'edit own technical_article content'
+  - 'revert all revisions'
+  - 'view all revisions'
+  - 'view own unpublished content'
+  - 'view technical_article revisions'
+  - 'view the administration theme'

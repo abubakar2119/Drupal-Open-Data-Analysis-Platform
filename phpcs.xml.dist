@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Coding standards for the project's own code (custom modules and scripts).
+  Run with: ddev phpcs   (or: ddev exec vendor/bin/phpcs)
+  Auto-fix simple issues with: ddev exec vendor/bin/phpcbf
+-->
+<ruleset name="oda">
+  <description>Drupal and DrupalPractice coding standards for the ODA code.</description>
+
+  <!-- Markdown is left out on purpose: its tables cannot be wrapped at 80. -->
+  <arg name="extensions" value="php,module,inc,install,test,profile,theme,css,info,yml"/>
+  <arg name="colors"/>
+  <arg value="sp"/>
+  <arg name="cache" value=".phpcs-cache"/>
+
+  <rule ref="Drupal"/>
+  <rule ref="DrupalPractice"/>
+
+  <file>web/modules/custom</file>
+  <file>scripts</file>
+
+  <exclude-pattern>*/node_modules/*</exclude-pattern>
+  <exclude-pattern>*/vendor/*</exclude-pattern>
+  <!-- Third-party test data, copied verbatim from an external API. -->
+  <exclude-pattern>*/tests/fixtures/*</exclude-pattern>
+</ruleset>

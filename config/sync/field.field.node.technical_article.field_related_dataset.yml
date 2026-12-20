@@ -1,0 +1,25 @@
+uuid: bdfd8622-be31-4bea-88c6-5e39192af9c6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_related_dataset
+    - node.type.technical_article
+id: node.technical_article.field_related_dataset
+field_name: field_related_dataset
+entity_type: node
+bundle: technical_article
+label: 'Related dataset'
+description: 'Indicators this article discusses. Optional.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:oda_indicator'
+  handler_settings:
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

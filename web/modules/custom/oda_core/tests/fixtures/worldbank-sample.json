@@ -1,0 +1,901 @@
+{
+  "_about": "Real data captured once from the World Bank Indicators API (v2) on 2026-12-18 and stored verbatim, so automated tests and the proof of concept never call the live API. Normalized to the platform's long format: indicator, area, period, value.",
+  "source": {
+    "provider": "worldbank",
+    "api": "https://api.worldbank.org/v2",
+    "retrieved": "2026-12-18",
+    "source_lastupdated": "2026-12-16",
+    "license": "CC BY 4.0 (World Bank default dataset license; verify per dataset)",
+    "attribution": "The World Bank: World Development Indicators"
+  },
+  "areas": [
+    {
+      "code": "BRA",
+      "name": "Brazil",
+      "type": "country"
+    },
+    {
+      "code": "CHN",
+      "name": "China",
+      "type": "country"
+    },
+    {
+      "code": "IND",
+      "name": "India",
+      "type": "country"
+    },
+    {
+      "code": "NGA",
+      "name": "Nigeria",
+      "type": "country"
+    },
+    {
+      "code": "USA",
+      "name": "United States",
+      "type": "country"
+    },
+    {
+      "code": "WLD",
+      "name": "World",
+      "type": "aggregate"
+    }
+  ],
+  "indicators": [
+    {
+      "provider": "worldbank",
+      "code": "NY.GDP.MKTP.CD",
+      "name": "GDP (current US$)",
+      "description": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. This indicator is expressed in current prices, meaning no adjustment has been made to account for price changes over time. This indicator is expressed in United States dollars.",
+      "source": "World Development Indicators"
+    },
+    {
+      "provider": "worldbank",
+      "code": "SP.POP.TOTL",
+      "name": "Population, total",
+      "description": "Total population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship. The values shown are midyear estimates.",
+      "source": "World Development Indicators"
+    }
+  ],
+  "observations": [
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "BRA",
+      "period": "2015",
+      "value": 1802212206814.5,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "BRA",
+      "period": "2016",
+      "value": 1795693482853.01,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "BRA",
+      "period": "2017",
+      "value": 2063514977365.65,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "BRA",
+      "period": "2018",
+      "value": 1916933898010.99,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "BRA",
+      "period": "2019",
+      "value": 1873288205059.69,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "BRA",
+      "period": "2020",
+      "value": 1476107231310.49,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "BRA",
+      "period": "2021",
+      "value": 1670647398904.9,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "BRA",
+      "period": "2022",
+      "value": 1951923942083.32,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "BRA",
+      "period": "2023",
+      "value": 2191131765684.63,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "BRA",
+      "period": "2024",
+      "value": 2185821610689.31,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "CHN",
+      "period": "2015",
+      "value": 11280814787468.9,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "CHN",
+      "period": "2016",
+      "value": 11456024084962,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "CHN",
+      "period": "2017",
+      "value": 12537559062282.9,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "CHN",
+      "period": "2018",
+      "value": 14147765772963.8,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "CHN",
+      "period": "2019",
+      "value": 14560167101283.4,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "CHN",
+      "period": "2020",
+      "value": 14996414166715.1,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "CHN",
+      "period": "2021",
+      "value": 18201698719564,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "CHN",
+      "period": "2022",
+      "value": 18316765021690.2,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "CHN",
+      "period": "2023",
+      "value": 18270356654533.2,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "CHN",
+      "period": "2024",
+      "value": 18729668435848,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "IND",
+      "period": "2015",
+      "value": 2103588360044.94,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "IND",
+      "period": "2016",
+      "value": 2294796885663.16,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "IND",
+      "period": "2017",
+      "value": 2651474262755.45,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "IND",
+      "period": "2018",
+      "value": 2702929641648.74,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "IND",
+      "period": "2019",
+      "value": 2835606256558.19,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "IND",
+      "period": "2020",
+      "value": 2674851578587.27,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "IND",
+      "period": "2021",
+      "value": 3167270623260.47,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "IND",
+      "period": "2022",
+      "value": 3257326738089.27,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "IND",
+      "period": "2023",
+      "value": 3511701744072.44,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "IND",
+      "period": "2024",
+      "value": 3759774813082.04,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "NGA",
+      "period": "2015",
+      "value": 493026682800.63,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "NGA",
+      "period": "2016",
+      "value": 404649125252.16,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "NGA",
+      "period": "2017",
+      "value": 375745731053.427,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "NGA",
+      "period": "2018",
+      "value": 421739251509.08,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "NGA",
+      "period": "2019",
+      "value": 668219992686.575,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "NGA",
+      "period": "2020",
+      "value": 598586817817.392,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "NGA",
+      "period": "2021",
+      "value": 609147716965.348,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "NGA",
+      "period": "2022",
+      "value": 646950257575.455,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "NGA",
+      "period": "2023",
+      "value": 487387801877.803,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "NGA",
+      "period": "2024",
+      "value": 252261880140.271,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "USA",
+      "period": "2015",
+      "value": 18295019000000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "USA",
+      "period": "2016",
+      "value": 18804913000000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "USA",
+      "period": "2017",
+      "value": 19612102000000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "USA",
+      "period": "2018",
+      "value": 20656516000000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "USA",
+      "period": "2019",
+      "value": 21539982000000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "USA",
+      "period": "2020",
+      "value": 21375281000000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "USA",
+      "period": "2021",
+      "value": 23725645000000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "USA",
+      "period": "2022",
+      "value": 26054614000000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "USA",
+      "period": "2023",
+      "value": 27811517000000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "USA",
+      "period": "2024",
+      "value": 29298013000000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "WLD",
+      "period": "2015",
+      "value": 75852148789008.7,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "WLD",
+      "period": "2016",
+      "value": 77099842097576.3,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "WLD",
+      "period": "2017",
+      "value": 82145668553350.7,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "WLD",
+      "period": "2018",
+      "value": 87364161186931.3,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "WLD",
+      "period": "2019",
+      "value": 88859210502283.3,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "WLD",
+      "period": "2020",
+      "value": 86457911408243.8,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "WLD",
+      "period": "2021",
+      "value": 98867400951111.1,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "WLD",
+      "period": "2022",
+      "value": 102945962594237,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "WLD",
+      "period": "2023",
+      "value": 107497875590360,
+      "obs_status": ""
+    },
+    {
+      "indicator": "NY.GDP.MKTP.CD",
+      "area": "WLD",
+      "period": "2024",
+      "value": 111929253908205,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "BRA",
+      "period": "2015",
+      "value": 201675532,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "BRA",
+      "period": "2016",
+      "value": 203218114,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "BRA",
+      "period": "2017",
+      "value": 204703445,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "BRA",
+      "period": "2018",
+      "value": 206107261,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "BRA",
+      "period": "2019",
+      "value": 207455459,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "BRA",
+      "period": "2020",
+      "value": 208660842,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "BRA",
+      "period": "2021",
+      "value": 209550294,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "BRA",
+      "period": "2022",
+      "value": 210306415,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "BRA",
+      "period": "2023",
+      "value": 211140729,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "BRA",
+      "period": "2024",
+      "value": 211998573,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "CHN",
+      "period": "2015",
+      "value": 1379860000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "CHN",
+      "period": "2016",
+      "value": 1387790000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "CHN",
+      "period": "2017",
+      "value": 1396215000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "CHN",
+      "period": "2018",
+      "value": 1402760000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "CHN",
+      "period": "2019",
+      "value": 1407745000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "CHN",
+      "period": "2020",
+      "value": 1411100000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "CHN",
+      "period": "2021",
+      "value": 1412360000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "CHN",
+      "period": "2022",
+      "value": 1412175000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "CHN",
+      "period": "2023",
+      "value": 1410710000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "CHN",
+      "period": "2024",
+      "value": 1408975000,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "IND",
+      "period": "2015",
+      "value": 1328024498,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "IND",
+      "period": "2016",
+      "value": 1343944296,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "IND",
+      "period": "2017",
+      "value": 1359657400,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "IND",
+      "period": "2018",
+      "value": 1374659064,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "IND",
+      "period": "2019",
+      "value": 1389030312,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "IND",
+      "period": "2020",
+      "value": 1402617695,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "IND",
+      "period": "2021",
+      "value": 1414203896,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "IND",
+      "period": "2022",
+      "value": 1425423212,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "IND",
+      "period": "2023",
+      "value": 1438069596,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "IND",
+      "period": "2024",
+      "value": 1450935791,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "NGA",
+      "period": "2015",
+      "value": 190671878,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "NGA",
+      "period": "2016",
+      "value": 195443700,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "NGA",
+      "period": "2017",
+      "value": 200254579,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "NGA",
+      "period": "2018",
+      "value": 204938755,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "NGA",
+      "period": "2019",
+      "value": 209485641,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "NGA",
+      "period": "2020",
+      "value": 213996181,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "NGA",
+      "period": "2021",
+      "value": 218529286,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "NGA",
+      "period": "2022",
+      "value": 223150896,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "NGA",
+      "period": "2023",
+      "value": 227882945,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "NGA",
+      "period": "2024",
+      "value": 232679478,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "USA",
+      "period": "2015",
+      "value": 321815121,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "USA",
+      "period": "2016",
+      "value": 324353340,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "USA",
+      "period": "2017",
+      "value": 326608609,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "USA",
+      "period": "2018",
+      "value": 328529577,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "USA",
+      "period": "2019",
+      "value": 330226227,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "USA",
+      "period": "2020",
+      "value": 331578104,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "USA",
+      "period": "2021",
+      "value": 332100166,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "USA",
+      "period": "2022",
+      "value": 333996304,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "USA",
+      "period": "2023",
+      "value": 336755052,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "USA",
+      "period": "2024",
+      "value": 340003797,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "WLD",
+      "period": "2015",
+      "value": 7441161250,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "WLD",
+      "period": "2016",
+      "value": 7528354948,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "WLD",
+      "period": "2017",
+      "value": 7613964658,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "WLD",
+      "period": "2018",
+      "value": 7696341789,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "WLD",
+      "period": "2019",
+      "value": 7777340579,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "WLD",
+      "period": "2020",
+      "value": 7853924528,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "WLD",
+      "period": "2021",
+      "value": 7919937187,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "WLD",
+      "period": "2022",
+      "value": 7989371865,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "WLD",
+      "period": "2023",
+      "value": 8064119179,
+      "obs_status": ""
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "area": "WLD",
+      "period": "2024",
+      "value": 8142081411,
+      "obs_status": ""
+    }
+  ]
+}

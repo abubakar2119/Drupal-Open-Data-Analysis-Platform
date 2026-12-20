@@ -1,0 +1,14 @@
+_core:
+  default_config_hash: 8Dt5RwcCjBWPI26uQwNdylRsMslnf_lXx8DlHKso6BQ
+langcode: en
+uuid: ee82888a-ec3f-49ec-b181-aea28625738d
+name: 'Open Data Analysis Platform'
+mail: noreply@example.com
+slogan: ''
+page:
+  403: ''
+  404: ''
+  front: /oda/poc/chart
+weight_select_max: 100
+default_langcode: en
+mail_notification: null

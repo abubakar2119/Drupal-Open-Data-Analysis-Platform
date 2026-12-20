@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+## Description: Check the project's own code against the Drupal coding standards
+## Usage: phpcs [phpcs arguments]
+## Example: "ddev phpcs" or "ddev phpcs web/modules/custom/oda_core"
+## ExecRaw: true
+
+cd /var/www/html || exit 1
+exec vendor/bin/phpcs "$@"

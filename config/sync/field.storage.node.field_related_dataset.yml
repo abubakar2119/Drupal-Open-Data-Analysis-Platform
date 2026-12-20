@@ -1,0 +1,20 @@
+uuid: 03cd2f9a-bafe-4510-bc2e-8f04e817ae73
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - oda_core
+id: node.field_related_dataset
+field_name: field_related_dataset
+entity_type: node
+type: entity_reference
+settings:
+  target_type: oda_indicator
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

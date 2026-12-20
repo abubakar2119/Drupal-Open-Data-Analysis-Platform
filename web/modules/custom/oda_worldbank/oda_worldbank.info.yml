@@ -1,0 +1,7 @@
+name: 'ODA World Bank'
+type: module
+description: 'Data provider plugin type and the World Bank Indicators API provider: address builder, HTTP client, validator and normalizer. Fetches and normalizes data only. It stores nothing.'
+package: 'Open Data Analysis Platform'
+core_version_requirement: ^12
+dependencies:
+  - oda_core:oda_core

@@ -1,0 +1,7 @@
+name: 'ODA Import'
+type: module
+description: 'Import orchestration for the Open Data Analysis Platform. Synchronizes the Area and Indicator entities a provider describes and plans the observation imports that follow. Observation imports, queue workers and cron scheduling are not implemented yet.'
+package: 'Open Data Analysis Platform'
+core_version_requirement: ^12
+dependencies:
+  - oda_core:oda_core

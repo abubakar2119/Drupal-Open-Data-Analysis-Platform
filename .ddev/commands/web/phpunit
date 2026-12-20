@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+## Description: Run PHPUnit using Drupal core's test configuration
+## Usage: phpunit [phpunit arguments or paths]
+## Example: "ddev phpunit" (all custom modules) or "ddev phpunit web/modules/custom/oda_core/tests/src/Unit"
+## ExecRaw: true
+
+# Defaults point at the DDEV web server and database. Override by exporting the
+# variables before calling this command.
+export SIMPLETEST_BASE_URL="${SIMPLETEST_BASE_URL:-http://localhost}"
+export SIMPLETEST_DB="${SIMPLETEST_DB:-mysql://db:db@db/db}"
+export BROWSERTEST_OUTPUT_DIRECTORY="${BROWSERTEST_OUTPUT_DIRECTORY:-/var/www/html/web/sites/simpletest/browser_output}"
+
+cd /var/www/html || exit 1
+mkdir -p "$BROWSERTEST_OUTPUT_DIRECTORY"
+
+if [ "$#" -eq 0 ]; then
+  set -- web/modules/custom
+fi
+
+exec vendor/bin/phpunit -c web/core "$@"

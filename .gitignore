@@ -1,0 +1,43 @@
+# --- Composer-managed code (restored with `composer install`) ---
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+/drush/contrib/
+
+# --- Drupal runtime data and local overrides (never commit) ---
+/web/sites/*/files/
+/web/sites/*/private/
+/web/sites/*/settings.local.php
+/web/sites/*/services.local.yml
+/web/sites/simpletest/
+/web/sites/default/services.yml
+
+# Private files and exports that may contain data or credentials.
+/private/
+*.sql
+*.sql.gz
+*.sqlite
+
+# --- Testing and tooling caches ---
+.phpunit.cache/
+.phpunit.result.cache
+/phpunit.xml
+/.phpcs-cache
+.phpstan-cache/
+
+# --- Editors, OS ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Node (only if front-end tooling is added later) ---
+node_modules/
+
+# Note: Drupal core scaffold files (web/index.php, web/.htaccess, ...) ARE
+# committed on purpose, following the Drupal recommended-project guidance.
+# DDEV keeps its own .ddev/.gitignore and web/sites/default/.gitignore.

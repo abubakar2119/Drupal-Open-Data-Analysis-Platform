@@ -1,0 +1,24 @@
+uuid: 50402c2b-3832-4f5e-aada-8c67967ee9f1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.technical_article
+  module:
+    - text
+id: node.technical_article.body
+field_name: body
+entity_type: node
+bundle: technical_article
+label: Body
+description: 'The article text. Use the summary link to write a short teaser shown on the blog list.'
+required: true
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {}
+field_type: text_with_summary

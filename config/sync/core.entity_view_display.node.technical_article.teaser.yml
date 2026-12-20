@@ -1,0 +1,34 @@
+uuid: 643b80fd-4760-4777-8bfb-0be280441982
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.technical_article.body
+    - field.field.node.technical_article.field_references
+    - field.field.node.technical_article.field_related_dataset
+    - node.type.technical_article
+  module:
+    - text
+    - user
+id: node.technical_article.teaser
+targetEntityType: node
+bundle: technical_article
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {}
+    weight: 0
+    region: content
+  links:
+    settings: {}
+    third_party_settings: {}
+    weight: 100
+    region: content
+hidden:
+  field_references: true
+  field_related_dataset: true

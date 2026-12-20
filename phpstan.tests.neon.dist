@@ -1,0 +1,17 @@
+# Static analysis of the project's tests. See phpstan.neon.dist for the code.
+# Run with: ddev phpstan   (or: ddev phpstan analyse -c phpstan.tests.neon.dist)
+parameters:
+  phpVersion: 80500
+
+  level: 7
+
+  paths:
+    - web/modules/custom/oda_core/tests
+    - web/modules/custom/oda_worldbank/tests
+    - web/modules/custom/oda_import/tests
+
+  excludePaths:
+    # Saved API answers. They are data, not code.
+    - web/modules/custom/*/tests/fixtures/*
+
+  tmpDir: .phpstan-cache

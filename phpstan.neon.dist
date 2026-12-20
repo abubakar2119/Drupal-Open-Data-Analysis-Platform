@@ -1,0 +1,31 @@
+# Static analysis of the project's own production code (the "src" folders).
+# Run with: ddev phpstan   (it also runs the stricter-free test pass, see below)
+#
+# Tests are analysed separately by phpstan.tests.neon.dist at a lower level,
+# because Drupal's test base classes return untyped services and every call
+# on them would be reported at the strictest levels.
+#
+# The Drupal, PHPUnit and deprecation extensions are loaded on their own by
+# phpstan/extension-installer, which comes with drupal/core-dev.
+parameters:
+  # The language level the code is written for. It is the version the project
+  # runs on (see .ddev/config.yaml).
+  phpVersion: 80500
+
+  level: 9
+
+  paths:
+    - web/modules/custom/oda_core/src
+    - web/modules/custom/oda_worldbank/src
+    - web/modules/custom/oda_import/src
+
+  # Kept out of the repository by .gitignore.
+  tmpDir: .phpstan-cache
+
+  ignoreErrors:
+    # Drupal builds plugins with "new static" in create(). Core's own PHPStan
+    # configuration ignores the same rule for the same reason. It is limited
+    # to plugin classes here, so it cannot hide the same problem elsewhere.
+    -
+      identifier: new.static
+      path: web/modules/custom/*/src/Plugin/*

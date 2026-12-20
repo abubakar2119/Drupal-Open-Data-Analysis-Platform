@@ -1,0 +1,7 @@
+name: 'ODA Core'
+type: module
+description: 'Core data model of the Open Data Analysis Platform: areas, indicators and observations. Contains no code specific to any data provider.'
+package: 'Open Data Analysis Platform'
+core_version_requirement: ^12
+dependencies:
+  - drupal:options

@@ -1,0 +1,11 @@
+uuid: aed64f2f-98a6-4315-b963-3bb073e1e526
+langcode: en
+status: true
+dependencies: {}
+name: 'Technical article'
+type: technical_article
+description: 'A long-form article about how the platform is built, or what its data shows.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

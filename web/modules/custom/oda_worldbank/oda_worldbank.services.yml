@@ -1,0 +1,44 @@
+services:
+  # The World Bank provider's parts. Each does one thing and none of them
+  # touches entities or the database. The one that connects to stored entities
+  # (reference_mapper) does it only through the mapper of oda_core.
+  oda_worldbank.url_builder:
+    class: Drupal\oda_worldbank\WorldBank\UrlBuilder
+  oda_worldbank.validator:
+    class: Drupal\oda_worldbank\WorldBank\Validator
+  oda_worldbank.normalizer:
+    class: Drupal\oda_worldbank\WorldBank\Normalizer
+  oda_worldbank.client:
+    class: Drupal\oda_worldbank\WorldBank\Client
+    arguments:
+      - '@http_client'
+      - '@oda_worldbank.validator'
+      - '@datetime.time'
+      - '@logger.channel.oda_worldbank'
+
+  # Fetches the areas list and indicator descriptions. Sends requests, stores
+  # nothing.
+  oda_worldbank.metadata_lookup:
+    class: Drupal\oda_worldbank\Lookup\MetadataLookup
+    arguments:
+      - '@oda_worldbank.url_builder'
+      - '@oda_worldbank.client'
+      - '@oda_worldbank.normalizer'
+  # Says in oda_core's neutral terms what the World Bank says about areas and
+  # indicators, and normalizes observations with the areas at hand, so that the
+  # income groups are kept. The importer reaches it through the provider plugin.
+  oda_worldbank.metadata_adapter:
+    class: Drupal\oda_worldbank\Metadata\MetadataAdapter
+    arguments:
+      - '@oda_worldbank.metadata_lookup'
+      - '@oda_worldbank.normalizer'
+  # Joins what the World Bank says to the IDs of stored areas and indicators.
+  # Reads through oda_core's mapper. Creates and changes nothing.
+  oda_worldbank.reference_mapper:
+    class: Drupal\oda_worldbank\Lookup\ReferenceMapper
+    arguments:
+      - '@oda_core.entity_id_mapper'
+
+  logger.channel.oda_worldbank:
+    parent: logger.channel_base
+    arguments: ['oda_worldbank']

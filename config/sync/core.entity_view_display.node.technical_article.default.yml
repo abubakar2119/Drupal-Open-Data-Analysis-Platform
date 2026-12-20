@@ -1,0 +1,52 @@
+uuid: 964dea98-02cd-4728-a30a-cad9da09fa9f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.technical_article.body
+    - field.field.node.technical_article.field_references
+    - field.field.node.technical_article.field_related_dataset
+    - node.type.technical_article
+  module:
+    - link
+    - text
+    - user
+id: node.technical_article.default
+targetEntityType: node
+bundle: technical_article
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {}
+    third_party_settings: {}
+    weight: 0
+    region: content
+  field_references:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: '0'
+      target: '0'
+    third_party_settings: {}
+    weight: 11
+    region: content
+  field_related_dataset:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {}
+    weight: 10
+    region: content
+  links:
+    settings: {}
+    third_party_settings: {}
+    weight: 100
+    region: content
+hidden:
+  promote: true

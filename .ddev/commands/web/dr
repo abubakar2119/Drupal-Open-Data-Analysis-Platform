@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+## Description: Run Drupal's "dr" console (Drush 15). Replaces "ddev drush".
+## Usage: dr [flags] [args]
+## Example: "ddev dr config:export" or "ddev dr cache:rebuild"
+## ExecRaw: true
+
+# Drush 15 removed the "drush" entry point, so the built-in "ddev drush"
+# command no longer works. "dr" is the equivalent.
+exec dr "$@"

@@ -1,0 +1,11 @@
+--- a/src/Hook/ChartsHooks.php
++++ b/src/Hook/ChartsHooks.php
+@@ -191,7 +191,7 @@
+    *
+    * @phpstan-ignore-next-line
+    */
+-  #[Hook('preprocess_charts_chart', module: 'template')]
++  #[Hook('preprocess_charts_chart')]
+   public function templatePreprocessChartsChart(&$variables): void {
+     $element = $variables['element'];
+     $chart_attributes = $element['#attributes'] ?? [];

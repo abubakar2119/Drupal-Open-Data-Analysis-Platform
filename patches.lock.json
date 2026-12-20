@@ -1,0 +1,17 @@
+{
+    "_hash": "91339f18cc19e99f11d5695d9a03f202f8ed432d0f3a572fb9f63f4786371a69",
+    "patches": {
+        "drupal/charts": [
+            {
+                "package": "drupal/charts",
+                "description": "Drupal 12.0.1: register the charts_chart preprocess hook (remove module: template) so charts render instead of empty markup",
+                "url": "patches/charts/charts-5.2.4-drupal12-preprocess-hook.patch",
+                "sha256": "cbed7e5245506980598f96692da04724af103718231e47b632fa994bbfbc2266",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ]
+    }
+}

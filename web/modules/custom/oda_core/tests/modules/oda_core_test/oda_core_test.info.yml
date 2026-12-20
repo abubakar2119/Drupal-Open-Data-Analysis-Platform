@@ -1,0 +1,7 @@
+name: 'ODA Core test provider'
+type: module
+description: 'A second, fake data provider, used by tests to show that any module can add one.'
+package: 'Testing'
+core_version_requirement: ^12
+dependencies:
+  - oda_core:oda_core

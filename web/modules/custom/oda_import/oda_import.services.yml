@@ -1,0 +1,84 @@
+services:
+  # Everything here is independent of any data provider: a provider is found by
+  # its ID and described through oda_core's neutral contract.
+  logger.channel.oda_import:
+    parent: logger.channel_base
+    arguments: ['oda_import']
+
+  # Makes sure an area and an indicator entity exists for everything a provider
+  # described. The only code of the importer that creates Area or Indicator
+  # entities. It creates only, never changes, and writes no observation.
+  oda_import.metadata_synchronizer:
+    class: Drupal\oda_import\Sync\MetadataSynchronizer
+    arguments:
+      - '@entity_type.manager'
+      - '@oda_core.entity_id_mapper'
+      - '@database'
+      - '@logger.channel.oda_import'
+  Drupal\oda_import\Sync\MetadataSynchronizer: '@oda_import.metadata_synchronizer'
+
+  # Prepares an import of observations: checks the request, synchronizes the
+  # metadata and returns the plan. It fetches and stores no observation.
+  oda_import.planner:
+    class: Drupal\oda_import\Plan\ImportPlanner
+    arguments:
+      - '@plugin.manager.oda_data_provider'
+      - '@oda_import.metadata_synchronizer'
+      - '@oda_core.entity_id_mapper'
+  Drupal\oda_import\Plan\ImportPlanner: '@oda_import.planner'
+
+  # Turns a queue item into a task and back. A task is stored as text, and the
+  # objects in it are restored with a closed list of classes.
+  oda_import.task_codec:
+    class: Drupal\oda_import\Queue\TaskCodec
+  Drupal\oda_import\Queue\TaskCodec: '@oda_import.task_codec'
+
+  # How often a failed request is tried again, and how long the wait is. These
+  # are the numbers to change for a site: attempts in all (1 means no retry),
+  # the wait after the first failure in seconds, and the longest wait. The wait
+  # doubles each time, half of it fixed and half random. See RetryPolicy for
+  # why a minute is the first wait and not a moment.
+  oda_import.retry_policy:
+    class: Drupal\oda_import\Queue\RetryPolicy
+    arguments: [4, 60, 3600]
+  Drupal\oda_import\Queue\RetryPolicy: '@oda_import.retry_policy'
+
+  # Puts the requests of an approved plan in the queue, one item each, and
+  # holds the later attempts of one that failed. It fetches nothing.
+  oda_import.queue:
+    class: Drupal\oda_import\Queue\ImportQueue
+    arguments:
+      - '@queue'
+      - '@oda_import.task_codec'
+      - '@datetime.time'
+      - '@uuid'
+      - '@entity_type.manager'
+      - '@database'
+      - '@oda_import.run_sweeper'
+  Drupal\oda_import\Queue\ImportQueue: '@oda_import.queue'
+
+  # Closes the import runs that were left open by a crash or a lost queue item.
+  # The one number to change is how long a run may sit still before it is taken
+  # for abandoned, in seconds: it must be longer than the gap between two cron
+  # runs plus the longest wait of the retry policy, or a run that is only waiting
+  # for cron would be closed. Nothing calls sweep() on a schedule yet: queuing a
+  # plan calls it when the same work already has an open run.
+  oda_import.run_sweeper:
+    class: Drupal\oda_import\Run\RunSweeper
+    arguments:
+      - '@entity_type.manager'
+      - '@datetime.time'
+      - '@logger.channel.oda_import'
+      - 86400
+  Drupal\oda_import\Run\RunSweeper: '@oda_import.run_sweeper'
+
+  # Runs one request of a plan: fetches it, places the rows on entities and
+  # writes them. The only code of the importer that writes observations.
+  oda_import.observation_importer:
+    class: Drupal\oda_import\Run\ObservationImporter
+    arguments:
+      - '@plugin.manager.oda_data_provider'
+      - '@oda_core.entity_id_mapper'
+      - '@entity_type.manager'
+      - '@database'
+  Drupal\oda_import\Run\ObservationImporter: '@oda_import.observation_importer'

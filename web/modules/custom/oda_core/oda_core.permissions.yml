@@ -1,0 +1,8 @@
+administer oda data:
+  title: 'Administer ODA data'
+  description: 'Create, edit and delete areas, indicators and observations.'
+  restrict access: true
+
+view oda data:
+  title: 'View ODA data'
+  description: 'View areas, indicators and observations, for example in charts and tables.'

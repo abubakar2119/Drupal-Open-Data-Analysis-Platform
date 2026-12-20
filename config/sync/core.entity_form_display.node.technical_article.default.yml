@@ -1,0 +1,86 @@
+uuid: ced729d4-1f62-4d4b-8f54-2f5c96088153
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.technical_article.body
+    - field.field.node.technical_article.field_references
+    - field.field.node.technical_article.field_related_dataset
+    - node.type.technical_article
+  module:
+    - link
+    - path
+    - text
+id: node.technical_article.default
+targetEntityType: node
+bundle: technical_article
+mode: default
+content:
+  body:
+    type: text_textarea_with_summary
+    weight: 0
+    region: content
+    settings:
+      rows: 20
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {}
+  created:
+    type: datetime_timestamp
+    weight: 20
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_references:
+    type: link_default
+    weight: 11
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {}
+  field_related_dataset:
+    type: entity_reference_autocomplete
+    weight: 10
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {}
+    third_party_settings: {}
+  status:
+    type: boolean_checkbox
+    weight: 30
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {}
+  title:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  uid:
+    type: entity_reference_autocomplete
+    weight: 21
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+hidden:
+  promote: true
+  sticky: true

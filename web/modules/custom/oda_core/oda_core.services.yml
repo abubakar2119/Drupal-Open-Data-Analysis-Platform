@@ -1,0 +1,14 @@
+services:
+  # The DataProvider plugin type. A provider is a class with the DataProvider
+  # attribute in src/Plugin/DataProvider/ of any enabled module. See the README.
+  plugin.manager.oda_data_provider:
+    class: Drupal\oda_core\DataProviderManager
+    parent: default_plugin_manager
+  Drupal\oda_core\DataProviderManager: '@plugin.manager.oda_data_provider'
+
+  # Finds the IDs of stored areas and indicators from their external codes. It
+  # only reads: it never creates, changes or deletes an entity.
+  oda_core.entity_id_mapper:
+    class: Drupal\oda_core\Mapping\EntityIdMapper
+    arguments: ['@entity_type.manager']
+  Drupal\oda_core\Mapping\EntityIdMapperInterface: '@oda_core.entity_id_mapper'
