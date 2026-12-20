@@ -12,3 +12,9 @@ services:
     class: Drupal\oda_core\Mapping\EntityIdMapper
     arguments: ['@entity_type.manager']
   Drupal\oda_core\Mapping\EntityIdMapperInterface: '@oda_core.entity_id_mapper'
+
+  # Answers a page number too large for Views with "not found", instead of an
+  # internal error. See PageNumberGuard.
+  Drupal\oda_core\EventSubscriber\PageNumberGuard:
+    tags:
+      - { name: event_subscriber }
