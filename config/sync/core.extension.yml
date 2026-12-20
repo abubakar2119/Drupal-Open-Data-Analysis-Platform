@@ -31,6 +31,7 @@ module:
   navigation: 0
   node: 0
   oda_core: 0
+  oda_import: 0
   oda_worldbank: 0
   options: 0
   page_cache: 0
