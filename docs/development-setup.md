@@ -81,6 +81,13 @@ theme has not been chosen, and Drupal 12.0.1 core ships only `default_admin`,
 `stark` and `starterkit_theme`. The login form under the charts is part of that
 placeholder layout.
 
+The step-by-step guide, with the expected result of each command, is in
+[INSTALLATION.md](INSTALLATION.md). The commands below are the everyday ones.
+
+**Do not run `ddev dr updb` on this project yet.** It stops at a requirements check
+(`Missing text_with_summary field type`). Check for pending updates with
+`ddev dr updatedb:status` instead. See [Troubleshooting](TROUBLESHOOTING.md).
+
 ## Why `dr` and not `drush`
 
 Drupal 12 works with **Drush 15**, which is a thin layer over Drupal's own `dr`
@@ -150,7 +157,7 @@ Background in [ADR 0004](adr/0004-configuration-management.md).
 * Type checking with PHPStan (it comes with `drupal/core-dev`, together with the
   Drupal, PHPUnit and deprecation extensions). Run `ddev phpstan`. It makes two
   passes:
-  * the **code** (`src/` of `oda_core` and `oda_worldbank`) at **level 9**, from
+  * the **code** (`src/` of `oda_core`, `oda_worldbank` and `oda_import`) at **level 9**, from
     `phpstan.neon.dist`;
   * the **tests** at **level 7**, from `phpstan.tests.neon.dist`. Drupal's test
     base classes return untyped services, which the strictest levels report on
@@ -182,6 +189,11 @@ Background in [ADR 0004](adr/0004-configuration-management.md).
 
 ## Before production
 
+The settings a production site needs, and the limits of the GDP dashboard, are in
+[Configuration](CONFIGURATION.md#production-settings) and
+[Architecture](architecture.md#visitor-facing-world-bank-calls-the-gdp-dashboard).
+The table below lists the warnings this development machine shows.
+
 The site's status report (`dr php:eval` with `system.manager`, or
 `/admin/reports/status` when logged in) shows four warnings on a development
 machine. None is a bug in this project. Each is something to settle before going
@@ -200,9 +212,12 @@ tooling risks in [ADR 0005](adr/0005-tooling-choices.md).
 
 ## Troubleshooting
 
+This section covers the setup problems most often seen. The complete list, with
+the observed errors and the fixes, is in [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+
 **`ddev start` reports that the router did not start (port in use).**
 DDEV's router wants host ports 80, 443 and one more. Another program (on this
-development machine, Docker Desktop on port 10999) can hold one. The web and
+development machine, a container or another local service can hold one). The web and
 database containers still run. Find the web container's direct port:
 
 ```bash

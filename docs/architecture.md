@@ -12,9 +12,12 @@ working.
 
 An *importer* copies public statistics from an outside source (first: the World
 Bank) into our own database. A *data model* stores them as small rows. *Views*
-and the *Charts* module turn those rows into tables and charts. Visitors only
-ever see **our** copy of the data. A visitor's page view never makes a request to
-the World Bank.
+and the *Charts* module turn those rows into tables and charts. The table and chart
+pages only ever show **our** copy of the data. One exception exists: the **GDP
+dashboard** (`oda_gdp_dashboard`) calls the World Bank API from a visitor's request
+when its cache misses. It is described in
+[Visitor-facing World Bank calls](#visitor-facing-world-bank-calls-the-gdp-dashboard)
+below.
 
 ```
    OUTSIDE WORLD                          OUR DRUPAL SITE
@@ -136,6 +139,18 @@ See the module's [README](../web/modules/custom/oda_import/README.md),
 [ADR 0012](adr/0012-queue-worker-and-observation-import.md) and
 [ADR 0013](adr/0013-import-runs-and-request-records.md).
 
+### `oda_gdp_dashboard` (built, not in the exported configuration)
+
+A public dashboard at `/oda/gdp-dashboard` that shows GDP or population by year for one
+country. It has its **own** World Bank client (`WorldBankGdpClient`), so it does not use
+`oda_worldbank` or the importer. It writes nothing to the database.
+
+* It is **not** enabled in `config/sync/core.extension.yml`. It is enabled on the development
+  site only (see [Installation, step 9](INSTALLATION.md#9-enable-the-gdp-dashboard-optional)).
+* It has no tests and no README yet.
+* It is the only code outside the importer that calls the World Bank API. See
+  [Visitor-facing World Bank calls](#visitor-facing-world-bank-calls-the-gdp-dashboard).
+
 ### How they depend on each other
 
 ```
@@ -190,8 +205,66 @@ missing is the part that decides *when*: nothing enqueues a plan on its own.
                                                fault may pass (at most 4)
 ```
 
-The two paths only meet in the database. This is the main design rule:
-**external API data stays separate from presentation**.
+The two paths only meet in the database. This is the main design rule for the table and
+chart pages: **external API data stays separate from presentation**. The GDP dashboard
+is a third path, and it does not follow this rule. See below.
+
+**Dashboard path (built, enabled on the development site only).** A visitor opens
+`/oda/gdp-dashboard`. The controller asks `WorldBankGdpClient` for the country list and
+for one indicator's series. Each answer is served from Drupal's cache if present; otherwise
+the request goes to `api.worldbank.org` during the visitor's request. Nothing is written to
+the database.
+
+## Visitor-facing World Bank calls: the GDP dashboard
+
+The rule in this document is that only the importer talks to the World Bank. The GDP dashboard
+breaks it on purpose, and this section records how.
+
+**What happens on one page view** (`/oda/gdp-dashboard?country=PAK&indicator=gdp&start_year=2015&end_year=2024`):
+
+1. The controller reads the query parameters. The start and end years must be between 1960 and the
+   current year, otherwise they are reset to 2015 and 2024. The indicator must be `gdp` or
+   `population`. The country must be in the country list, otherwise `PAK` is used.
+2. It asks the client for the country list. On a cache hit, that is done. On a miss, it sends
+   `GET https://api.worldbank.org/v2/country?format=json&per_page=400` (timeout 20 seconds).
+3. It asks the client for the series of the chosen country and indicator. On a cache hit, that is
+   done. On a miss, it sends `GET .../country/<ISO3>/indicator/<code>?format=json&date=<start>:<end>&per_page=100`
+   (timeout 20 seconds). The codes are `NY.GDP.MKTP.CD` for GDP and `SP.POP.TOTL` for population.
+4. The rows are rendered. A value of `null` is shown as "No data".
+
+**Cost of a cache miss.** A cold page view can make **two** outbound requests, one for the country list
+and one for the series, each with a 20-second timeout. Both are made during the visitor's request, so the
+page waits for them. This is the performance implication to keep in mind. The provider's own limits
+(connect 10 seconds, total 90 seconds) do not apply here.
+
+**Failure behaviour.** Any error from the client is caught. The page shows "The World Bank service is
+temporarily unavailable. Please try again." and the error is logged to the `oda_gdp_dashboard` channel.
+There is no retry, and no older cached answer is shown when a refresh fails. The page is not
+an error page; the status code is still 200.
+
+**Availability dependency.** The dashboard is only as available as `api.worldbank.org`. The World Bank
+API was seen to answer slowly or not at all on some days (see the rate-limit section above). A slow
+answer can make the dashboard fail, while the import command with the same request succeeds, because the
+import allows 90 seconds and the dashboard 20.
+
+**Load and abuse considerations.**
+
+* The dashboard is public (`access content`). Anyone can request it.
+* Each distinct combination of country, indicator and start and end year is a separate cache entry, and a
+  separate outbound request on a miss. The years may be any values from 1960 to the current year, so the
+  number of combinations is large. A visitor who varies the years can cause many outbound requests.
+  The country and indicator are limited to valid values.
+* There is no rate limit on the dashboard itself.
+
+**Status and decision pending.** This behaviour is implemented and documented here, and it is not yet
+approved as the long-term design. The project owner has to choose one of these directions:
+
+1. Keep live requests, and accept the limits above. Add a fallback to the last cached answer and a
+   rate limit before the dashboard is used publicly.
+2. Move the dashboard to the stored data, so that visitors read `oda_observation` only, as the table and
+   chart pages do. This needs the import to be scheduled and to store the series the dashboard shows.
+
+Until that decision is made, this section is the reference for the dashboard's behaviour.
 
 ## Concerns and how they are handled
 
@@ -205,7 +278,7 @@ The two paths only meet in the database. This is the main design rule:
 | Untrusted API content | Everything is validated before it leaves the provider. The synchronizer stores the names of areas and indicators only after the entity's own validation accepts them. Observations are stored since M3 task 4, through `upsertMultiple()`, which validates every row (a finite number or NULL, a period of at most 16 characters, a flag of at most 32) and writes nothing if one row is bad. Output goes through Twig and Views formatters, which escape text. | Built and tested |
 | A queue item as input | An item holds text, so Drupal's queue only ever serializes a string. The task inside is restored with a closed list of thirteen plain value classes, so a payload that was changed cannot make the worker build a service or call a closure. A version is checked, and an item that cannot be read is dropped and logged, never read as an empty plan. | Built, tested (tampered and damaged payloads) |
 | Dependency vulnerabilities | `composer audit`. It found and we fixed a Guzzle advisory (ADR 0005). | Built |
-| Public pages calling the API | Not possible by design. Only the importer talks to providers. | Rule defined |
+| Public pages calling the API | The table and chart pages never call the API. The **GDP dashboard** does, on a cache miss, from the visitor's request. This departs from the design rule that only the importer talks to providers. See [Visitor-facing World Bank calls](#visitor-facing-world-bank-calls-the-gdp-dashboard). | Known deviation; decision pending with the project owner |
 
 ### Performance
 
@@ -220,9 +293,20 @@ The two paths only meet in the database. This is the main design rule:
 
 ### Caching
 
-Cache tags, not time. When an import finishes, `oda_observation_list` is
-invalidated and every cached View that lists observations rebuilds on its next
-visit. Nothing needs to be cleared by hand.
+The import path uses cache tags, not time. When an import finishes, `oda_observation_list`
+is invalidated and every cached View that lists observations rebuilds on its next visit.
+Nothing needs to be cleared by hand.
+
+The GDP dashboard does not use cache tags. It caches World Bank answers for a fixed time, in
+Drupal's default cache backend (`cache.default`), with these keys and lifetimes:
+
+| Cache key | Content | Lifetime |
+|-----------|---------|----------|
+| `oda_gdp_dashboard:countries` | Country list (ISO code and name, aggregates removed) | 86,400 seconds (24 hours) |
+| `oda_gdp_dashboard:indicator:<ISO3>:<indicator>:<start>:<end>` | One country's series for one indicator and year range | 3,600 seconds (1 hour) |
+
+Clearing Drupal's caches (`ddev dr cache:rebuild`) also clears these entries. Changes to the
+World Bank data appear on the dashboard only after the lifetime expires or the cache is cleared.
 
 ### API rate limits and slowness
 
@@ -292,4 +376,5 @@ on 2026-12-18 and will change. Re-check before adding any contributed module.
 | Import runs and the record of each request | Yes (`oda_import`, ADR 0013) | Yes, including crashes and real parallel processes | A status page |
 | Console preview | Yes | Yes | |
 | Cron scheduling, Dataset configuration, import commands | Not started | | M3, next tasks |
+| GDP dashboard (`oda_gdp_dashboard`) | Yes, on the development site only. Not in `config/sync/`. | No tests. PHPCS reports one error and two warnings. | Owner decision on live calls from visitor requests (see above) |
 | Technical blog | Structure | Configuration round-trip checked (`config:status` clean). No PHPUnit test | Articles |

@@ -551,6 +551,32 @@ contains `<error>` is shown as text and cannot change the console formatting.
 The module must be enabled on the site (`ddev dr en oda_worldbank`). It is, and
 `config/sync/core.extension.yml` lists it.
 
+## The GDP dashboard's client is separate
+
+The GDP dashboard (`oda_gdp_dashboard`) has its own World Bank client, `WorldBankGdpClient`. It
+is **not** the `worldbank` provider described above, and it does not use the provider's URL builder,
+validator or normalizer. It differs from the provider in these ways:
+
+| | Provider (`oda_worldbank`) | GDP dashboard (`WorldBankGdpClient`) |
+|---|---|---|
+| Used by | The importer (`oda_import`), through the plugin contract | The public `/oda/gdp-dashboard` page |
+| When it calls the API | Only when an import runs | On a visitor's request, when its cache misses |
+| Connect and total timeout | 10 seconds and 90 seconds | 20 seconds per request |
+| Validation | Full validator with a report of every problem | Only checks that the answer has a data array |
+| Body size limit | 25 MiB | None |
+| Retries | None in the provider; the importer retries | None |
+| Caching | None; the importer stores rows | Drupal cache: countries for 24 hours, series for 1 hour |
+| Writes to the database | Only the importer | Never |
+
+Requests made by the dashboard:
+
+* `GET https://api.worldbank.org/v2/country?format=json&per_page=400`, for the country list.
+* `GET https://api.worldbank.org/v2/country/<ISO3>/indicator/<code>?format=json&date=<start>:<end>&per_page=100`,
+  for one country's series. `<code>` is `NY.GDP.MKTP.CD` (GDP) or `SP.POP.TOTL` (population).
+
+The architecture of this path, its cache keys, failure behaviour and the open decision are in
+[Architecture: visitor-facing World Bank calls](architecture.md#visitor-facing-world-bank-calls-the-gdp-dashboard).
+
 ## Known limitations
 
 1. **Income groups are left out by the plugin's plain `normalize()`, and kept by
