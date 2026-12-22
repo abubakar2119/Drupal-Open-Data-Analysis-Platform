@@ -1,0 +1,4 @@
+services:
+  oda_gdp_dashboard.world_bank:
+    class: Drupal\oda_gdp_dashboard\WorldBankGdpClient
+    arguments: ['@http_client', '@cache.default']

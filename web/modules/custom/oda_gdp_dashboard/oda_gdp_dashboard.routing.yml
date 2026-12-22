@@ -1,0 +1,7 @@
+oda_gdp_dashboard.page:
+  path: '/oda/gdp-dashboard'
+  defaults:
+    _controller: '\Drupal\oda_gdp_dashboard\Controller\GdpDashboardController::page'
+    _title: 'GDP Dashboard'
+  requirements:
+    _permission: 'access content'

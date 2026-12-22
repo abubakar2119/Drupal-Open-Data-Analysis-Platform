@@ -1,0 +1,130 @@
+.oda-gdp-dashboard {
+  max-width: 1100px;
+  margin: 1.5rem auto;
+}
+
+.oda-gdp-intro {
+  margin-bottom: 1.5rem;
+}
+
+.oda-gdp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  padding: 1.25rem;
+  margin-bottom: 2rem;
+  background: #f5f7fa;
+  border: 1px solid #dce2e9;
+  border-radius: 8px;
+}
+
+.oda-gdp-field {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+.oda-gdp-field label {
+  font-weight: 600;
+}
+
+.oda-gdp-field select,
+.oda-gdp-filters button {
+  min-height: 42px;
+  padding: .5rem .75rem;
+  border: 1px solid #aab4c0;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.oda-gdp-filters button {
+  cursor: pointer;
+  color: #fff;
+  background: #1769aa;
+  border-color: #1769aa;
+  font-weight: 600;
+}
+
+.oda-gdp-chart,
+.oda-gdp-table-section {
+  margin: 2rem 0;
+}
+
+.oda-gdp-unit,
+.oda-gdp-attribution {
+  color: #596579;
+  font-size: .9rem;
+}
+
+.oda-gdp-bar-row {
+  display: grid;
+  grid-template-columns: 55px minmax(80px, 1fr) minmax(135px, 190px);
+  align-items: center;
+  gap: .75rem;
+  margin: .8rem 0;
+}
+
+.oda-gdp-year {
+  font-weight: 600;
+}
+
+.oda-gdp-bar-track {
+  height: 18px;
+  overflow: hidden;
+  background: #e8edf3;
+  border-radius: 4px;
+}
+
+.oda-gdp-bar {
+  height: 100%;
+  background: #2476b9;
+  border-radius: 4px;
+}
+
+.oda-gdp-value {
+  font-size: .9rem;
+  text-align: right;
+}
+
+.oda-gdp-table-scroll {
+  overflow-x: auto;
+}
+
+.oda-gdp-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.oda-gdp-table-scroll th,
+.oda-gdp-table-scroll td {
+  padding: .75rem;
+  border-bottom: 1px solid #dce2e9;
+  text-align: left;
+}
+
+.oda-gdp-table-scroll th {
+  background: #f5f7fa;
+}
+
+.oda-gdp-error {
+  padding: 1rem;
+  border: 1px solid #c33;
+  border-radius: 5px;
+}
+
+.oda-gdp-attribution {
+  margin-top: 2rem;
+}
+
+@media (max-width: 600px) {
+  .oda-gdp-bar-row {
+    grid-template-columns: 42px minmax(50px, 1fr);
+  }
+
+  .oda-gdp-value {
+    grid-column: 2;
+    text-align: left;
+  }
+}

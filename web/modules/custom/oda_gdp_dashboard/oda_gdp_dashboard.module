@@ -1,0 +1,29 @@
+<?php
+
+/**
+ * @file
+ * Hooks for the ODA GDP Dashboard module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function oda_gdp_dashboard_theme($existing, $type, $theme, $path): array {
+  return [
+    'oda_gdp_dashboard' => [
+      'variables' => [
+        'countries' => [],
+        'selected_country' => '',
+        'selected_indicator' => 'gdp',
+        'indicators' => [],
+        'indicator_info' => [],
+        'start_year' => '',
+        'end_year' => '',
+        'years' => [],
+        'rows' => [],
+        'error' => NULL,
+      ],
+      'template' => 'oda-gdp-dashboard',
+    ],
+  ];
+}

@@ -1,0 +1,99 @@
+<div class="oda-gdp-dashboard">
+  <div class="oda-gdp-intro">
+    <h2>Explore World Bank Data</h2>
+    <p>View live GDP and population data from the World Bank.</p>
+  </div>
+
+  <form method="get" action="{{ path('oda_gdp_dashboard.page') }}" class="oda-gdp-filters">
+
+    <div class="oda-gdp-field">
+      <label for="gdp-indicator">Indicator</label>
+      <select id="gdp-indicator" name="indicator">
+        {% for key, indicator in indicators %}
+          <option value="{{ key }}" {% if key == selected_indicator %}selected{% endif %}>
+            {{ indicator.label }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="oda-gdp-field">
+      <label for="gdp-country">Country</label>
+      <select id="gdp-country" name="country">
+        {% for country in countries %}
+          <option value="{{ country.iso3 }}" {% if country.iso3 == selected_country %}selected{% endif %}>
+            {{ country.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="oda-gdp-field">
+      <label for="gdp-start-year">From year</label>
+      <select id="gdp-start-year" name="start_year">
+        {% for year in years %}
+          <option value="{{ year }}" {% if year == start_year %}selected{% endif %}>{{ year }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="oda-gdp-field">
+      <label for="gdp-end-year">To year</label>
+      <select id="gdp-end-year" name="end_year">
+        {% for year in years %}
+          <option value="{{ year }}" {% if year == end_year %}selected{% endif %}>{{ year }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button type="submit">Show data</button>
+  </form>
+
+  {% if error %}
+    <div role="alert" class="oda-gdp-error">{{ error }}</div>
+  {% elseif rows is empty %}
+    <p class="oda-gdp-empty">No observations are available for this selection.</p>
+  {% else %}
+    <section aria-labelledby="gdp-chart-heading" class="oda-gdp-chart">
+      <h3 id="gdp-chart-heading">{{ indicator_info.heading }}</h3>
+      <p class="oda-gdp-unit">{{ indicator_info.description }}</p>
+
+      {% for row in rows %}
+        <div class="oda-gdp-bar-row">
+          <span class="oda-gdp-year">{{ row.year }}</span>
+          <div class="oda-gdp-bar-track">
+            <div class="oda-gdp-bar" style="width: {{ row.width }}%"></div>
+          </div>
+          <span class="oda-gdp-value">{{ row.formatted_value }}</span>
+        </div>
+      {% endfor %}
+    </section>
+
+    <section class="oda-gdp-table-section">
+      <h3>Yearly {{ indicator_info.label }} data</h3>
+      <div class="oda-gdp-table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">{{ indicator_info.column }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in rows %}
+              <tr>
+                <td>{{ row.year }}</td>
+                <td>{{ row.formatted_value }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% endif %}
+
+  <p class="oda-gdp-attribution">
+    Source: <a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">World Bank — World Development Indicators</a>.
+    Data is retrieved live and is not saved as observations in this Drupal site.
+  </p>
+</div>
