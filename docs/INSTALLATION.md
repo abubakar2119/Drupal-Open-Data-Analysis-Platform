@@ -40,7 +40,8 @@ For what the site does and what is still being built, read the
 | Git | Any recent version (2.53.0 was used for checking) | Host |
 | Docker | Docker Engine or Docker Desktop, 29.x (29.10.1 was used for checking) | Host |
 | DDEV | 1.25.6. The `drupal12` project type needs a recent DDEV | Host |
-| Free disk space | Several gigabytes for the container images and Drupal core | Host |
+| Disk space | Measured on the review machine: the DDEV web image was 1.88 GB and the database image 919 MB. The project folder with `vendor/` and Drupal core was about 0.6 GB. Plan for at least 10 GB free; this is a recommendation, not a tested minimum. | Host and DDEV |
+| Memory and CPU | Not measured as a minimum. The review machine had 14 GB of RAM and 8 CPU threads, and the site ran without problems. | Host |
 | PHP, Composer, MariaDB, Node.js | **Not needed on the host.** The containers provide PHP 8.5.x, Composer 2, MariaDB 11.8 and Node.js 24 | DDEV containers |
 
 Check the PHP version the project requires in `composer.json` (the `require` section) and in
@@ -328,7 +329,7 @@ It is **not** an import from the World Bank API.
 There is **no command that imports World Bank data into the database yet.** The import
 pipeline (`oda_import`) has the planner, the queue and the worker, but the parts that
 start an import on a schedule, and the console command to queue one, are not built.
-See the [Roadmap](../README.md#project-status).
+See the [Roadmap](../README.md).
 
 What you can run today:
 
@@ -375,3 +376,32 @@ Work through this checklist. Each line has the command or URL, and the expected 
 - [Testing](TESTING.md): the test suites and code-quality checks.
 - [Troubleshooting](TROUBLESHOOTING.md): common problems and their fixes.
 - [Contributing](CONTRIBUTING.md): how to make and submit a change.
+
+## 13. Open the website
+
+Once the site is installed, these addresses work for an anonymous visitor (no sign-in needed):
+
+| Page | Address | Notes |
+|------|---------|-------|
+| Homepage (proof-of-concept chart) | `https://oda-platform.ddev.site/` | The site's front page is `/oda/poc/chart` |
+| Data table | `https://oda-platform.ddev.site/oda/poc/table` | 25 rows per page |
+| Chart explorer | `https://oda-platform.ddev.site/oda/poc/chart-explorer` | Choose an indicator and areas, then **Show** |
+| GDP dashboard | `https://oda-platform.ddev.site/oda/gdp-dashboard` | Needs `ddev dr en oda_gdp_dashboard` (step 9) |
+| Technical articles | `https://oda-platform.ddev.site/blog` | No articles are loaded by the project |
+| Sign-in | `https://oda-platform.ddev.site/user/login` | Use `ddev dr user:login` for a one-time link |
+
+For a guided walk through each page, see the [User guide](USER-GUIDE.md). For a short
+list to tick through, see the [Quick testing checklist](QUICK-TESTING.md).
+
+## 14. Common installation errors
+
+Each entry names the symptom. The full explanation and fix is in [Troubleshooting](TROUBLESHOOTING.md).
+
+| Symptom | Where to look |
+|---------|---------------|
+| `ddev start` says the router did not start (port in use) | [Troubleshooting: DDEV and Docker](TROUBLESHOOTING.md#ddev-and-docker) |
+| `docker info` reports permission denied | [Troubleshooting: DDEV and Docker](TROUBLESHOOTING.md#docker-info-says-permission-denied-or-the-docker-daemon-is-not-running) |
+| `composer install` fails while cloning drupal/core | [Troubleshooting: Composer](TROUBLESHOOTING.md#composer-install-fails-while-cloning-drupalcore) |
+| `install-site.php` refuses to run because the database has tables | [Troubleshooting: Start again from an empty database](TROUBLESHOOTING.md#start-again-from-an-empty-database) |
+| `ddev dr updb` stops with *Missing text_with_summary field type* | [Troubleshooting: Drupal and configuration](TROUBLESHOOTING.md#ddev-dr-updb-stops-with-missing-text_with_summary-field-type) |
+| `ddev drush` does nothing or is not found | Use `ddev dr` instead. See [Troubleshooting](TROUBLESHOOTING.md#ddev-drush-says-the-command-is-not-found-or-does-nothing). |
